@@ -326,9 +326,6 @@ require('neo-tree').setup {
   },
 }
 
-vim.pack.add { { src = gh 'kylechui/nvim-surround', version = vim.version.range '*' } }
-require('nvim-surround').setup {}
-
 vim.pack.add { gh 'xvzc/chezmoi.nvim' }
 require('chezmoi').setup {}
 
