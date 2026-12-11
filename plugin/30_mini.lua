@@ -38,3 +38,13 @@ require('mini.pairs').setup()
 
 -- Text objects off: indent scope is `iI`/`aI` via mini.ai, and `ii` is mini.ai's "inside next".
 require('mini.indentscope').setup { mappings = { object_scope = '', object_scope_with_border = '' } }
+
+local words = MiniExtra.gen_highlighter.words
+require('mini.hipatterns').setup {
+  highlighters = {
+    fixme = words({ 'FIXME', 'FIX', 'BUG' }, 'MiniHipatternsFixme'),
+    hack = words({ 'HACK', 'WARN', 'XXX' }, 'MiniHipatternsHack'),
+    todo = words({ 'TODO' }, 'MiniHipatternsTodo'),
+    note = words({ 'NOTE', 'INFO' }, 'MiniHipatternsNote'),
+  },
+}

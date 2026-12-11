@@ -26,9 +26,6 @@ require('which-key').setup {
   },
 }
 
-vim.pack.add { gh 'folke/todo-comments.nvim' }
-require('todo-comments').setup { signs = false }
-
 vim.pack.add { gh 'j-hui/fidget.nvim' }
 require('fidget').setup {}
 
