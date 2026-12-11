@@ -5,7 +5,10 @@ if vim.g.have_nerd_font then
   MiniIcons.mock_nvim_web_devicons()
 end
 
+require('mini.extra').setup()
+
 require('mini.ai').setup {
+  custom_textobjects = { I = MiniExtra.gen_ai_spec.indent() },
   -- nvim 0.12 owns `an`/`in` (treesitter selection), so "next" objects move to aa/ii.
   mappings = {
     around_next = 'aa',
@@ -16,7 +19,6 @@ require('mini.ai').setup {
 
 require('mini.surround').setup()
 
-require('mini.extra').setup()
 require('mini.pick').setup()
 
 local statusline = require 'mini.statusline'
@@ -33,3 +35,6 @@ require('mini.diff').setup {
 require('mini.git').setup()
 
 require('mini.pairs').setup()
+
+-- Text objects off: indent scope is `iI`/`aI` via mini.ai, and `ii` is mini.ai's "inside next".
+require('mini.indentscope').setup { mappings = { object_scope = '', object_scope_with_border = '' } }
