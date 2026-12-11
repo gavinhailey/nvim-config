@@ -248,9 +248,6 @@ require('conform').setup {
 }
 vim.keymap.set({ 'n', 'v' }, '<leader>f', function() require('conform').format { async = true } end, { desc = '[F]ormat buffer' })
 
-vim.pack.add { { src = gh 'L3MON4D3/LuaSnip', version = vim.version.range '2.*' } }
-require('luasnip').setup {}
-
 vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
 require('blink.cmp').setup {
   keymap = { preset = 'default' },
@@ -261,7 +258,6 @@ require('blink.cmp').setup {
   sources = {
     default = { 'lsp', 'path', 'snippets' },
   },
-  snippets = { preset = 'luasnip' },
   fuzzy = { implementation = 'lua' },
   signature = { enabled = true },
 }
