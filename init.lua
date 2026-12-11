@@ -4,6 +4,9 @@ vim.loader.enable()
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
+-- Shared between plugin/*.lua files (e.g. clue groups defined in keymaps, used by mini.clue).
+_G.Config = {}
+
 -- Registered before any vim.pack.add so install/update hooks fire.
 vim.api.nvim_create_autocmd('PackChanged', {
   callback = function(ev)

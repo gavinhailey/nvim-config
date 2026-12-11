@@ -1,3 +1,11 @@
+Config.clue_groups = {
+  { mode = { 'n', 'x' }, keys = '<Leader>s', desc = '+[S]earch' },
+  { mode = { 'n', 'x' }, keys = '<Leader>h', desc = '+Git [H]unk' },
+  { mode = 'n', keys = '<Leader>t', desc = '+[T]oggle' },
+  { mode = 'n', keys = '<Leader>b', desc = '+[B]uffer' },
+  { mode = 'n', keys = 'gr', desc = '+LSP Actions' },
+}
+
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })

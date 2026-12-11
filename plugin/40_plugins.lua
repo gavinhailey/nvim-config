@@ -14,18 +14,6 @@ vim.cmd.colorscheme 'tokyonight-night'
 vim.pack.add { gh 'NMAC427/guess-indent.nvim' }
 require('guess-indent').setup {}
 
-vim.pack.add { gh 'folke/which-key.nvim' }
-require('which-key').setup {
-  delay = 0,
-  icons = { mappings = vim.g.have_nerd_font },
-  spec = {
-    { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
-    { '<leader>t', group = '[T]oggle' },
-    { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
-    { 'gr', group = 'LSP Actions', mode = { 'n' } },
-  },
-}
-
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('config-lsp-attach', { clear = true }),
   callback = function(event)
