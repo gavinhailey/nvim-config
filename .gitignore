@@ -5,6 +5,6 @@ nvim
 
 spell/
 
-# Personal fork: nvim-pack-lock.json is tracked - see :help vim.pack-lockfile
+# nvim-pack-lock.json is tracked - see :help vim.pack-lockfile
 
 .DS_Store
