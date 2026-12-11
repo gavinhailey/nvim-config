@@ -233,33 +233,7 @@ require('ibl').setup {}
 vim.pack.add { 'https://github.com/windwp/nvim-autopairs' }
 require('nvim-autopairs').setup {}
 
-vim.pack.add {
-  { src = gh 'nvim-neo-tree/neo-tree.nvim', version = vim.version.range '*' },
-  gh 'nvim-lua/plenary.nvim',
-  gh 'MunifTanjim/nui.nvim',
-}
-vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
-require('neo-tree').setup {
-  filesystem = {
-    window = {
-      mappings = {
-        ['\\'] = 'close_window',
-      },
-    },
-    filtered_items = {
-      visible = true,
-      show_hidden_count = true,
-      hide_dotfiles = false,
-      hide_gitignored = true,
-      hide_by_name = {
-        '.DS_Store',
-      },
-      never_show = {},
-    },
-  },
-}
-
-vim.pack.add { gh 'xvzc/chezmoi.nvim' }
+vim.pack.add { gh 'nvim-lua/plenary.nvim', gh 'xvzc/chezmoi.nvim' }
 require('chezmoi').setup {}
 
 vim.pack.add { gh 'ThePrimeagen/vim-be-good' }

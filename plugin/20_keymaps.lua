@@ -36,3 +36,10 @@ vim.keymap.set('n', 'grd', '<Cmd>Pick lsp scope="definition"<CR>', { desc = '[G]
 vim.keymap.set('n', 'grt', '<Cmd>Pick lsp scope="type_definition"<CR>', { desc = '[G]oto [T]ype Definition' })
 vim.keymap.set('n', 'gO', '<Cmd>Pick lsp scope="document_symbol"<CR>', { desc = 'Open Document Symbols' })
 vim.keymap.set('n', 'gW', '<Cmd>Pick lsp scope="workspace_symbol_live"<CR>', { desc = 'Open Workspace Symbols' })
+
+local function toggle_explorer()
+  if MiniFiles.close() ~= nil then return end
+  local path = vim.api.nvim_buf_get_name(0)
+  MiniFiles.open(vim.uv.fs_stat(path) and path or nil)
+end
+vim.keymap.set('n', '\\', toggle_explorer, { desc = 'File explorer at current file' })
