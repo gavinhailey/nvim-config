@@ -26,9 +26,6 @@ require('which-key').setup {
   },
 }
 
-vim.pack.add { gh 'j-hui/fidget.nvim' }
-require('fidget').setup {}
-
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('config-lsp-attach', { clear = true }),
   callback = function(event)

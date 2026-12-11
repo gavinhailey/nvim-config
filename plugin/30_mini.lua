@@ -48,3 +48,6 @@ require('mini.hipatterns').setup {
     note = words({ 'NOTE', 'INFO' }, 'MiniHipatternsNote'),
   },
 }
+
+require('mini.notify').setup()
+vim.notify = MiniNotify.make_notify()
