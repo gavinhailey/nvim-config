@@ -35,7 +35,7 @@ require('mini.git').setup()
 
 require('mini.pairs').setup()
 
-require('mini.indentscope').setup()
+require('mini.indentscope').setup { symbol = '▏' }
 
 local words = MiniExtra.gen_highlighter.words
 require('mini.hipatterns').setup {
