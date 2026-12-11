@@ -8,11 +8,10 @@ end
 require('mini.extra').setup()
 
 require('mini.ai').setup {
-  custom_textobjects = { I = MiniExtra.gen_ai_spec.indent() },
-  -- nvim 0.12 owns `an`/`in` (treesitter selection), so "next" objects move to aa/ii.
+  -- nvim 0.12 owns `an`/`in` (treesitter selection); aN/iN keep `aa` (argument) and `ii` (indentscope) free.
   mappings = {
-    around_next = 'aa',
-    inside_next = 'ii',
+    around_next = 'aN',
+    inside_next = 'iN',
   },
   n_lines = 500,
 }
@@ -36,8 +35,7 @@ require('mini.git').setup()
 
 require('mini.pairs').setup()
 
--- Text objects off: indent scope is `iI`/`aI` via mini.ai, and `ii` is mini.ai's "inside next".
-require('mini.indentscope').setup { mappings = { object_scope = '', object_scope_with_border = '' } }
+require('mini.indentscope').setup()
 
 local words = MiniExtra.gen_highlighter.words
 require('mini.hipatterns').setup {
