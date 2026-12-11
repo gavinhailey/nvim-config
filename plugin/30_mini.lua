@@ -24,3 +24,10 @@ statusline.setup { use_icons = vim.g.have_nerd_font }
 statusline.section_location = function() return '%2l:%-2v' end
 
 require('mini.files').setup()
+
+require('mini.diff').setup {
+  view = { style = 'sign', signs = { add = '+', change = '~', delete = '_' } },
+  -- Hunk keys live in 20_keymaps.lua; keep only the text object here.
+  mappings = { apply = '', reset = '', textobject = 'ih', goto_first = '', goto_prev = '', goto_next = '', goto_last = '' },
+}
+require('mini.git').setup()
