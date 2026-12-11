@@ -163,6 +163,10 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
+-- After the colorscheme so its highlight groups are picked up.
+vim.pack.add { gh 'OXY2DEV/markview.nvim' }
+require('markview').setup { preview = { icon_provider = 'mini' } }
+
 vim.pack.add { gh 'nvim-lua/plenary.nvim', gh 'xvzc/chezmoi.nvim' }
 require('chezmoi').setup {}
 
