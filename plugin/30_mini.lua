@@ -31,3 +31,5 @@ require('mini.diff').setup {
   mappings = { apply = '', reset = '', textobject = 'ih', goto_first = '', goto_prev = '', goto_next = '', goto_last = '' },
 }
 require('mini.git').setup()
+
+require('mini.pairs').setup()
