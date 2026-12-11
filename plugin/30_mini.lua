@@ -51,3 +51,7 @@ require('mini.hipatterns').setup {
 
 require('mini.notify').setup()
 vim.notify = MiniNotify.make_notify()
+
+require('mini.move').setup()
+require('mini.splitjoin').setup()
+require('mini.align').setup()
