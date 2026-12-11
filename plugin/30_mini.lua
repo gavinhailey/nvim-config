@@ -55,3 +55,8 @@ vim.notify = MiniNotify.make_notify()
 require('mini.move').setup()
 require('mini.splitjoin').setup()
 require('mini.align').setup()
+
+require('mini.bufremove').setup()
+
+require('mini.misc').setup()
+MiniMisc.setup_restore_cursor()

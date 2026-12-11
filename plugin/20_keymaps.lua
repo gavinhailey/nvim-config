@@ -76,3 +76,6 @@ vim.keymap.set('n', '<leader>tw', '<Cmd>lua MiniDiff.toggle_overlay()<CR>', { de
 vim.keymap.set({ 'n', 'x' }, '<leader>hb', '<Cmd>lua MiniGit.show_at_cursor()<CR>', { desc = 'git [b]lame / line history' })
 vim.keymap.set('n', '<leader>hq', hunks_to_qf, { desc = 'git hunk [q]uickfix list (this file)' })
 vim.keymap.set('n', '<leader>hQ', '<Cmd>Pick git_hunks<CR>', { desc = 'git hunks in repo ([Q] picker)' })
+
+vim.keymap.set('n', '<leader>bd', '<Cmd>lua MiniBufremove.delete()<CR>', { desc = '[B]uffer [D]elete (keep window)' })
+vim.keymap.set('n', '<leader>z', '<Cmd>lua MiniMisc.zoom()<CR>', { desc = '[Z]oom window toggle' })
