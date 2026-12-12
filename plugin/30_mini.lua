@@ -52,7 +52,17 @@ local function notify_format(notif)
   local time = vim.fn.strftime('%H:%M:%S', math.floor(notif.ts_update))
   return time .. ' ' .. notif.msg:gsub('\n', '\n' .. string.rep(' ', #time + 1))
 end
-require('mini.notify').setup { content = { format = notify_format } }
+-- Min width so the ' Notifications ' title isn't truncated on short messages.
+local function notify_window_config(buf_id)
+  local widths = vim.tbl_map(vim.fn.strdisplaywidth, vim.api.nvim_buf_get_lines(buf_id, 0, -1, true))
+  local max_width = math.floor(MiniNotify.config.window.max_width_share * vim.o.columns)
+  return { width = math.min(math.max(20, unpack(widths)), max_width) }
+end
+require('mini.notify').setup {
+  content = { format = notify_format },
+  -- winblend 0: with a transparent float, blending let CursorLine bleed into the title row.
+  window = { config = notify_window_config, winblend = 0 },
+}
 vim.notify = MiniNotify.make_notify()
 
 require('mini.move').setup()
