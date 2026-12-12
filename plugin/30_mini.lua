@@ -47,7 +47,12 @@ require('mini.hipatterns').setup {
   },
 }
 
-require('mini.notify').setup()
+-- `HH:MM:SS message`, continuation lines aligned under the message. LSP progress messages already start with `client:`.
+local function notify_format(notif)
+  local time = vim.fn.strftime('%H:%M:%S', math.floor(notif.ts_update))
+  return time .. ' ' .. notif.msg:gsub('\n', '\n' .. string.rep(' ', #time + 1))
+end
+require('mini.notify').setup { content = { format = notify_format } }
 vim.notify = MiniNotify.make_notify()
 
 require('mini.move').setup()

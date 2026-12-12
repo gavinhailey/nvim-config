@@ -34,6 +34,7 @@ vim.keymap.set('n', '<leader>sr', '<Cmd>Pick resume<CR>', { desc = '[S]earch [R]
 vim.keymap.set('n', '<leader>s.', '<Cmd>Pick oldfiles<CR>', { desc = '[S]earch Recent Files' })
 vim.keymap.set('n', '<leader>sc', '<Cmd>Pick commands<CR>', { desc = '[S]earch [C]ommands' })
 vim.keymap.set('n', '<leader>sn', pick_config_files, { desc = '[S]earch [N]eovim files' })
+vim.keymap.set('n', '<leader>sN', '<Cmd>lua MiniNotify.show_history()<CR>', { desc = '[S]earch [N]otification history' })
 vim.keymap.set('n', '<leader>s/', '<Cmd>Pick buf_lines scope="all"<CR>', { desc = '[S]earch [/] in Open Files' })
 vim.keymap.set('n', '<leader>/', '<Cmd>Pick buf_lines scope="current"<CR>', { desc = '[/] Fuzzily search in current buffer' })
 vim.keymap.set('n', '<leader><leader>', '<Cmd>Pick buffers<CR>', { desc = '[ ] Find existing buffers' })
