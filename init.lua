@@ -16,3 +16,4 @@ vim.api.nvim_create_autocmd('PackChanged', {
     vim.cmd 'TSUpdate'
   end,
 })
+
